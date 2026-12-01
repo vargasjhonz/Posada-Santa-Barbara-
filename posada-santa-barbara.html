@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Posada Santa Bárbara — 16 Habitaciones</title>
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #0f172a;
+      --avail-bg: #dcfce7;
+      --avail-fg: #166534;
+      --avail-bd: #86efac;
+      --res-bg: #fef9c3;
+      --res-fg: #854d0e;
+      --res-bd: #fde047;
+      --occ-bg: #fee2e2;
+      --occ-fg: #991b1b;
+      --occ-bd: #fca5a5;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 12px 14px 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .bcv-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bcv-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bcv-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .bcv-rate-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bcv-input {
+      width: 112px;
+      background: #ffffff;
+      color: var(--ink);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .btn-sync {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-sync:active {
+      transform: scale(0.97);
+    }
+
+    .bcv-meta {
+      font-size: 11px;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .calc-strip {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .calc-field-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .calc-usd-input {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #f8fafc;
+    }
+
+    .calc-usd-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+
+    .calc-bs-box {
+      text-align: right;
+      min-width: 0;
+    }
+
+    .calc-bs-val {
+      font-size: 17px;
+      font-weight: 900;
+      color: #0f172a;
+      word-break: break-word;
+      line-height: 1.15;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .stat-card.active {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.15);
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .rooms-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .room-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px;
+      border: 2px solid var(--line);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 118px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease;
+    }
+
+    .room-card:active {
+      transform: scale(0.98);
+    }
+
+    .room-card.status-disponible {
+      background: #f0fdf4;
+      border-color: var(--avail-bd);
+    }
+
+    .room-card.status-reservada {
+      background: #fefce8;
+      border-color: var(--res-bd);
+    }
+
+    .room-card.status-ocupada {
+      background: #fef2f2;
+      border-color: var(--occ-bd);
+    }
+
+    .room-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .room-num {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .badge-disponible {
+      background: var(--avail-bg);
+      color: var(--avail-fg);
+    }
+
+    .badge-reservada {
+      background: var(--res-bg);
+      color: var(--res-fg);
+    }
+
+    .badge-ocupada {
+      background: var(--occ-bg);
+      color: var(--occ-fg);
+    }
+
+    .guest-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .guest-meta {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .room-rate {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.12);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 28px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .btn-close {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .status-opt {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 2px solid var(--line);
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .status-opt.active-disponible {
+      background: var(--avail-bg);
+      border-color: #16a34a;
+      color: var(--avail-fg);
+    }
+
+    .status-opt.active-reservada {
+      background: var(--res-bg);
+      border-color: #ca8a04;
+      color: var(--res-fg);
+    }
+
+    .status-opt.active-ocupada {
+      background: var(--occ-bg);
+      border-color: #dc2626;
+      color: var(--occ-fg);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label.field-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    input.field-inp,
+    select.field-inp,
+    textarea.field-inp {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .calc-panel {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .calc-row.total {
+      font-size: 16px;
+      font-weight: 900;
+      padding-top: 8px;
+      margin-top: 6px;
+      border-top: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+
+    .action-stack {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+
+    .btn-free {
+      background: #e2e8f0;
+      color: var(--ink);
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wa-fallback-link {
+      display: block;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #15803d;
+      text-decoration: underline;
+      padding: 4px;
+      word-break: break-all;
+    }
+
+    .card-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      z-index: 40;
+      padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-btn.active {
+      color: var(--ink);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand-row">
+      <div>
+        <div class="brand-title">Posada Santa Bárbara</div>
+        <div class="brand-sub">16 Habitaciones • Mérida</div>
+      </div>
+      <div style="text-align:right; font-size:11px; color:#cbd5e1;" id="headerDate"></div>
+    </div>
+
+    <div class="bcv-box">
+      <div class="bcv-top">
+        <span class="bcv-label">Tasa Oficial BCV (Bs/$)</span>
+        <div class="bcv-rate-wrap">
+          <input type="text" inputmode="decimal" id="bcvRateInput" class="bcv-input" value="930,0032" aria-label="Tasa BCV" />
+          <button type="button" class="btn-sync" id="syncBcvBtn" onclick="syncBCVRate(true)">↻ BCV</button>
+        </div>
+      </div>
+
+      <div class="calc-strip">
+        <div>
+          <label for="quickUsdInput" class="calc-field-label">Monto en $</label>
+          <input type="text" inputmode="decimal" id="quickUsdInput" class="calc-usd-input" placeholder="0,00" oninput="updateQuickCalc()" />
+        </div>
+        <div class="calc-bs-box">
+          <span class="calc-field-label">Equivalente en Bolívares</span>
+          <div class="calc-bs-val" id="quickBsOutput">Bs. 0,00</div>
+        </div>
+      </div>
+
+      <div class="bcv-meta">
+        <span id="bcvStatusText">Listo</span>
+        <span id="bcvUpdatedText"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="viewRooms">
+      <div class="stats-grid">
+        <div class="stat-card active" data-filter="todas" onclick="setFilter('todas')">
+          <div class="stat-num" id="countTodas">16</div>
+          <div class="stat-lbl">Todas</div>
+        </div>
+        <div class="stat-card" data-filter="disponible" onclick="setFilter('disponible')">
+          <div class="stat-num" style="color:#16a34a;" id="countDisponible">16</div>
+          <div class="stat-lbl">Disponibles</div>
+        </div>
+        <div class="stat-card" data-filter="reservada" onclick="setFilter('reservada')">
+          <div class="stat-num" style="color:#ca8a04;" id="countReservada">0</div>
+          <div class="stat-lbl">Reservadas</div>
+        </div>
+        <div class="stat-card" data-filter="ocupada" onclick="setFilter('ocupada')">
+          <div class="stat-num" style="color:#dc2626;" id="countOcupada">0</div>
+          <div class="stat-lbl">Ocupadas</div>
+        </div>
+      </div>
+
+      <div class="rooms-grid" id="roomsGrid"></div>
+    </section>
+
+    <section id="viewConfig" style="display:none;">
+      <div class="card-box">
+        <h3>WhatsApp del Dueño para Reportes</h3>
+        <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
+          Si ingresas tu número con código de país (ej. <code>584140000000</code>), el botón abrirá directo tu chat. Si lo dejas vacío, abrirá WhatsApp para elegir el contacto.
+        </p>
+        <div class="form-group">
+          <label class="field-lbl" for="ownerPhoneInput">Número de WhatsApp (solo dígitos con código país)</label>
+          <input type="tel" id="ownerPhoneInput" class="field-inp" placeholder="Ej: 584141234567" oninput="saveOwnerPhone()" />
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>Resumen General de la Posada</h3>
+        <div id="summaryTextBox" style="font-size:13px; white-space:pre-line; background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--line); margin-bottom:10px;"></div>
+        <a id="summaryWaLink" class="btn-wa" href="#" target="_top" rel="noopener noreferrer" onclick="prepareSummaryWa(event)">
+          Enviar Resumen General por WhatsApp
+        </a>
+      </div>
+
+      <div class="card-box">
+        <h3>Respaldo Local</h3>
+        <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
+          Los datos se guardan automáticamente en este teléfono. Puedes reiniciar todas las habitaciones a Disponible si lo necesitas.
+        </p>
+        <button type="button" class="btn-free" style="width:100%;" onclick="resetAllRooms()">
+          Marcar las 16 habitaciones como Disponibles
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="roomModal" onclick="handleBackdropClick(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title" id="modalRoomTitle">Habitación 01</div>
+        <button type="button" class="btn-close" onclick="closeRoomModal()">×</button>
+      </div>
+
+      <div class="status-picker">
+        <button type="button" class="status-opt" id="opt-disponible" onclick="selectModalStatus('disponible')">Disponible</button>
+        <button type="button" class="status-opt" id="opt-reservada" onclick="selectModalStatus('reservada')">Reservada</button>
+        <button type="button" class="status-opt" id="opt-ocupada" onclick="selectModalStatus('ocupada')">Ocupada</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="field-lbl" for="guestName">Nombre del huésped</label>
+          <input type="text" id="guestName" class="field-inp" placeholder="Nombre y apellido" />
+        </div>
+
+        <div class="form-group">
+          <label class="field-lbl" for="guestId">Cédula / Pasaporte</label>
+          <input type="text" id="guestId" class="field-inp" placeholder="V-00.000.000" />
+        </div>
+
+        <div class="form-group">
+          <label class="field-lbl" for="guestPax">Personas</label>
+          <input type="number" min="1" max="12" id="guestPax" class="field-inp" value="2" />
+        </div>
+
+        <div class="form-group">
+          <label class="field-lbl" for="checkInDate">Entrada (Check-in)</label>
+          <input type="date" id="checkInDate" class="field-inp" />
+        </div>
+
+        <div class="form-group">
+          <label class="field-lbl" for="checkOutDate">Salida (Check-out)</label>
+          <input type="date" id="checkOutDate" class="field-inp" />
+        </div>
+
+        <div class="form-group">
+          <label class="field-lbl" for="roomRateUsd">Tarifa por noche ($)</label>
+          <input type="text" inputmode="decimal" id="roomRateUsd" class="field-inp" placeholder="0,00" oninput="updateModalCalc()" />
+        </div>
+
+        <div class="form-group">
+          <label class="field-lbl" for="roomNights">Cantidad de noches</label>
+          <input type="number" min="1" max="90" id="roomNights" class="field-inp" value="1" oninput="updateModalCalc()" />
+        </div>
+
+        <div class="form-group full">
+          <label class="field-lbl" for="roomNotes">Notas / Abono / Observaciones</label>
+          <textarea id="roomNotes" rows="2" class="field-inp" placeholder="Ej: Abonó 50%, llega en la tarde..."></textarea>
+        </div>
+      </div>
+
+      <div class="calc-panel">
+        <div class="calc-row">
+          <span>Tasa BCV aplicada:</span>
+          <strong id="modalRateDisplay">930,0032 Bs/$</strong>
+        </div>
+        <div class="calc-row">
+          <span>Total en Dólares:</span>
+          <strong id="modalTotalUsd">$0,00</strong>
+        </div>
+        <div class="calc-row total">
+          <span>Total en Bolívares:</span>
+          <span id="modalTotalBs">Bs. 0,00</span>
+        </div>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="btn-primary" onclick="saveRoomFromModal(true)">Guardar Cambios</button>
+        <a id="modalWaDirectLink" href="#" target="_top" rel="noopener noreferrer" class="btn-wa" onclick="handleModalWaClick(event)">
+          Enviar Reporte por WhatsApp
+        </a>
+        <a id="modalWaFallback" href="#" target="_top" rel="noopener noreferrer" class="wa-fallback-link">
+          Abrir WhatsApp directamente aquí
+        </a>
+        <button type="button" class="btn-free" onclick="freeCurrentRoom()">Liberar Habitación (Dejar Disponible)</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" id="navRooms" onclick="switchTab('rooms')">
+      <span>Habitaciones (16)</span>
+    </button>
+    <button type="button" class="nav-btn" id="navConfig" onclick="switchTab('config')">
+      <span>Resumen y WhatsApp</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const STORAGE_KEY = 'posada_santa_barbara_v1';
+    const DEFAULT_RATE = 930.0032;
+    const TOTAL_ROOMS = 16;
+
+    let state = loadState();
+    let currentFilter = 'todas';
+    let activeRoomId = null;
+    let modalStatus = 'disponible';
+
+    function createDefaultRooms() {
+      const list = [];
+      for (let i = 1; i <= TOTAL_ROOMS; i++) {
+        list.push({
+          id: i,
+          code: String(i).padStart(2, '0'),
+          status: 'disponible',
+          guestName: '',
+          guestId: '',
+          pax: 2,
+          checkIn: '',
+          checkOut: '',
+          rateUsd: 0,
+          nights: 1,
+          notes: ''
+        });
+      }
+      return list;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const rooms = Array.isArray(parsed.rooms) && parsed.rooms.length === TOTAL_ROOMS
+            ? parsed.rooms.map((r, idx) => ({
+                ...createDefaultRooms()[idx],
+                ...r,
+                status: ['disponible', 'reservada', 'ocupada'].includes(r.status) ? r.status : 'disponible'
+              }))
+            : createDefaultRooms();
+          return {
+            rooms,
+            bcvRate: typeof parsed.bcvRate === 'number' && parsed.bcvRate > 0 ? parsed.bcvRate : DEFAULT_RATE,
+            bcvSource: parsed.bcvSource || 'Tasa inicial',
+            bcvUpdatedAt: parsed.bcvUpdatedAt || '',
+            ownerPhone: parsed.ownerPhone || ''
+          };
+        }
+      } catch (e) {}
+      return {
+        rooms: createDefaultRooms(),
+        bcvRate: DEFAULT_RATE,
+        bcvSource: 'Tasa inicial',
+        bcvUpdatedAt: '',
+        ownerPhone: ''
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function parseDecimal(val) {
+      if (typeof val === 'number') return isFinite(val) ? val : 0;
+      if (!val) return 0;
+      let s = String(val).trim().replace(/\s+/g, '').replace(/[^0-9.,-]/g, '');
+      if (!s) return 0;
+      if (s.includes(',') && s.includes('.')) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      } else if (s.includes(',')) {
+        const parts = s.split(',');
+        if (parts.length === 2 && parts[1].length <= 4) {
+          s = parts[0].replace(/\./g, '') + '.' + parts[1];
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      } else if (s.includes('.')) {
+        const dotCount = (s.match(/\./g) || []).length;
+        if (dotCount > 1) {
+          const lastDot = s.lastIndexOf('.');
+          s = s.slice(0, lastDot).replace(/\./g, '') + s.slice(lastDot);
+        }
+      }
+      const n = parseFloat(s);
+      return isFinite(n) && n >= 0 ? n : 0;
+    }
+
+    function formatBs(amount) {
+      const n = isFinite(amount) ? amount : 0;
+      return 'Bs. ' + n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatUsd(amount) {
+      const n = isFinite(amount) ? amount : 0;
+      return '$' + n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatRate(rate) {
+      const n = isFinite(rate) && rate > 0 ? rate : DEFAULT_RATE;
+      return n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + ' Bs/$';
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => box.classList.remove('show'), 2400);
+    }
+
+    function updateHeaderDate() {
+      const now = new Date();
+      document.getElementById('headerDate').textContent = now.toLocaleDateString('es-VE', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short'
+      });
+    }
+
+    function renderBcvInfo() {
+      const inp = document.getElementById('bcvRateInput');
+      if (document.activeElement !== inp) {
+        inp.value = String(state.bcvRate).replace('.', ',');
+      }
+      document.getElementById('bcvStatusText').textContent = state.bcvSource || 'Tasa BCV';
+      document.getElementById('bcvUpdatedText').textContent = state.bcvUpdatedAt ? 'Act: ' + state.bcvUpdatedAt : '';
+      updateQuickCalc();
+      updateModalCalc();
+    }
+
+    document.getElementById('bcvRateInput').addEventListener('input', (e) => {
+      const parsed = parseDecimal(e.target.value);
+      if (parsed > 0) {
+        state.bcvRate = parsed;
+        state.bcvSource = 'Manual';
+        state.bcvUpdatedAt = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+        saveState();
+        updateQuickCalc();
+        updateModalCalc();
+        renderRooms();
+      }
+    });
+
+    function updateQuickCalc() {
+      const usd = parseDecimal(document.getElementById('quickUsdInput').value);
+      const bs = usd * state.bcvRate;
+      document.getElementById('quickBsOutput').textContent = formatBs(bs);
+    }
+
+    async function syncBCVRate(notify = false) {
+      const btn = document.getElementById('syncBcvBtn');
+      if (btn) btn.textContent = '…';
+      document.getElementById('bcvStatusText').textContent = 'Consultando BCV...';
+
+      const endpoints = [
+        async () => {
+          const res = await fetch('https://ve.dolarapi.com/v1/dolares/oficial', { cache: 'no-store' });
+          if (!res.ok) throw new Error('dolarapi');
+          const data = await res.json();
+          const val = parseDecimal(data && data.promedio);
+          if (val > 10) return { rate: val, source: 'BCV Oficial (DolarApi)' };
+          throw new Error('invalid');
+        },
+        async () => {
+          const res = await fetch('https://pydolarve.org/api/v1/dollar?page=bcv', { cache: 'no-store' });
+          if (!res.ok) throw new Error('pydolar');
+          const data = await res.json();
+          const val = parseDecimal(data && data.monitors && data.monitors.usd && data.monitors.usd.price);
+          if (val > 10) return { rate: val, source: 'BCV Oficial (PyDolarVe)' };
+          throw new Error('invalid');
+        }
+      ];
+
+      let updated = false;
+      for (const fn of endpoints) {
+        try {
+          const r = await fn();
+          state.bcvRate = r.rate;
+          state.bcvSource = r.source;
+          state.bcvUpdatedAt = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+          saveState();
+          updated = true;
+          break;
+        } catch (err) {}
+      }
+
+      if (btn) btn.textContent = '↻ BCV';
+      renderBcvInfo();
+      renderRooms();
+      if (notify) {
+        showToast(updated ? 'Tasa BCV actualizada: ' + formatRate(state.bcvRate) : 'Usando tasa guardada: ' + formatRate(state.bcvRate));
+      }
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.stat-card').forEach((el) => {
+        el.classList.toggle('active', el.dataset.filter === filter);
+      });
+      renderRooms();
+    }
+
+    function renderStats() {
+      const disp = state.rooms.filter((r) => r.status === 'disponible').length;
+      const res = state.rooms.filter((r) => r.status === 'reservada').length;
+      const occ = state.rooms.filter((r) => r.status === 'ocupada').length;
+      document.getElementById('countTodas').textContent = state.rooms.length;
+      document.getElementById('countDisponible').textContent = disp;
+      document.getElementById('countReservada').textContent = res;
+      document.getElementById('countOcupada').textContent = occ;
+    }
+
+    function renderRooms() {
+      renderStats();
+      const grid = document.getElementById('roomsGrid');
+      const filtered = currentFilter === 'todas'
+        ? state.rooms
+        : state.rooms.filter((r) => r.status === currentFilter);
+
+      grid.innerHTML = filtered.map((room) => {
+        const labelMap = {
+          disponible: 'Disponible',
+          reservada: 'Reservada',
+          ocupada: 'Ocupada'
+        };
+        const totalUsd = (room.rateUsd || 0) * (room.nights || 1);
+        const totalBs = totalUsd * state.bcvRate;
+
+        return `
+          <div class="room-card status-${room.status}" onclick="openRoomModal(${room.id})">
+            <div>
+              <div class="room-top">
+                <span class="room-num">Hab. ${room.code}</span>
+                <span class="badge badge-${room.status}">${labelMap[room.status]}</span>
+              </div>
+              <div class="guest-name">${room.guestName ? escapeHtml(room.guestName) : (room.status === 'disponible' ? 'Lista para asignar' : 'Sin nombre')}</div>
+              <div class="guest-meta">
+                ${room.status === 'disponible'
+                  ? `Cap. hasta ${room.pax || 2} pers.`
+                  : `${room.pax || 1} pers. • ${room.nights || 1}n${room.checkIn ? ' • ' + room.checkIn.slice(5) : ''}`}
+              </div>
+            </div>
+            <div class="room-rate">
+              ${totalUsd > 0 ? `${formatUsd(totalUsd)} • ${formatBs(totalBs)}` : 'Tarifa: $0,00'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openRoomModal(roomId) {
+      const room = state.rooms.find((r) => r.id === roomId);
+      if (!room) return;
+      activeRoomId = roomId;
+      document.getElementById('modalRoomTitle').textContent = `Habitación ${room.code}`;
+      document.getElementById('guestName').value = room.guestName || '';
+      document.getElementById('guestId').value = room.guestId || '';
+      document.getElementById('guestPax').value = room.pax || 2;
+      document.getElementById('checkInDate').value = room.checkIn || '';
+      document.getElementById('checkOutDate').value = room.checkOut || '';
+      document.getElementById('roomRateUsd').value = room.rateUsd ? String(room.rateUsd).replace('.', ',') : '';
+      document.getElementById('roomNights').value = room.nights || 1;
+      document.getElementById('roomNotes').value = room.notes || '';
+      selectModalStatus(room.status);
+      updateModalCalc();
+      document.getElementById('roomModal').classList.add('open');
+    }
+
+    function closeRoomModal() {
+      document.getElementById('roomModal').classList.remove('open');
+      activeRoomId = null;
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target === document.getElementById('roomModal')) {
+        closeRoomModal();
+      }
+    }
+
+    function selectModalStatus(status) {
+      modalStatus = status;
+      ['disponible', 'reservada', 'ocupada'].forEach((st) => {
+        const el = document.getElementById('opt-' + st);
+        el.className = 'status-opt' + (st === status ? ` active-${st}` : '');
+      });
+      updateModalCalc();
+    }
+
+    function collectModalData() {
+      const rateUsd = parseDecimal(document.getElementById('roomRateUsd').value);
+      const nights = Math.max(1, parseInt(document.getElementById('roomNights').value, 10) || 1);
+      const pax = Math.max(1, parseInt(document.getElementById('guestPax').value, 10) || 1);
+      return {
+        status: modalStatus,
+        guestName: document.getElementById('guestName').value.trim(),
+        guestId: document.getElementById('guestId').value.trim(),
+        pax,
+        checkIn: document.getElementById('checkInDate').value,
+        checkOut: document.getElementById('checkOutDate').value,
+        rateUsd,
+        nights,
+        notes: document.getElementById('roomNotes').value.trim()
+      };
+    }
+
+    function buildWhatsAppUrl(text) {
+      const cleanPhone = String(state.ownerPhone || '').replace(/\D+/g, '');
+      const encoded = encodeURIComponent(text);
+      if (cleanPhone.length >= 8) {
+        return `https://wa.me/${cleanPhone}?text=${encoded}`;
+      }
+      return `https://api.whatsapp.com/send?text=${encoded}`;
+    }
+
+    function buildRoomReportText(room, data) {
+      const statusLabel = {
+        disponible: 'DISPONIBLE',
+        reservada: 'RESERVADA',
+        ocupada: 'OCUPADA'
+      }[data.status] || data.status.toUpperCase();
+
+      const totalUsd = data.rateUsd * data.nights;
+      const totalBs = totalUsd * state.bcvRate;
+
+      const lines = [
+        `*Posada Santa Bárbara - Hab. ${room.code}*`,
+        `Estado: *${statusLabel}*`,
+        data.guestName ? `Huésped: ${data.guestName}` : null,
+        data.guestId ? `CI/Doc: ${data.guestId}` : null,
+        `Personas: ${data.pax} | Noches: ${data.nights}`,
+        data.checkIn || data.checkOut ? `Fechas: ${data.checkIn || '-'} al ${data.checkOut || '-'}` : null,
+        `Tarifa/noche: ${formatUsd(data.rateUsd)}`,
+        `Total USD: *${formatUsd(totalUsd)}*`,
+        `Tasa BCV: ${formatRate(state.bcvRate)}`,
+        `Total Bs: *${formatBs(totalBs)}*`,
+        data.notes ? `Notas: ${data.notes}` : null
+      ].filter(Boolean);
+
+      return lines.join('
+');
+    }
+
+    function updateModalCalc() {
+      const room = state.rooms.find((r) => r.id === activeRoomId);
+      const data = collectModalData();
+      const totalUsd = data.rateUsd * data.nights;
+      const totalBs = totalUsd * state.bcvRate;
+
+      document.getElementById('modalRateDisplay').textContent = formatRate(state.bcvRate);
+      document.getElementById('modalTotalUsd').textContent = formatUsd(totalUsd);
+      document.getElementById('modalTotalBs').textContent = formatBs(totalBs);
+
+      if (room) {
+        const waUrl = buildWhatsAppUrl(buildRoomReportText(room, data));
+        document.getElementById('modalWaDirectLink').href = waUrl;
+        document.getElementById('modalWaFallback').href = waUrl;
+      }
+    }
+
+    function saveRoomFromModal(showMsg = true) {
+      const idx = state.rooms.findIndex((r) => r.id === activeRoomId);
+      if (idx === -1) return null;
+      const data = collectModalData();
+      state.rooms[idx] = {
+        ...state.rooms[idx],
+        ...data
+      };
+      saveState();
+      renderRooms();
+      updateModalCalc();
+      if (showMsg) showToast(`Habitación ${state.rooms[idx].code} guardada`);
+      return state.rooms[idx];
+    }
+
+    function handleModalWaClick(e) {
+      const room = saveRoomFromModal(false);
+      if (!room) return;
+      const url = buildWhatsAppUrl(buildRoomReportText(room, collectModalData()));
+      e.currentTarget.href = url;
+      try {
+        window.top.location.href = url;
+      } catch (err) {
+        window.location.href = url;
+      }
+    }
+
+    function freeCurrentRoom() {
+      const idx = state.rooms.findIndex((r) => r.id === activeRoomId);
+      if (idx === -1) return;
+      state.rooms[idx] = {
+        ...state.rooms[idx],
+        status: 'disponible',
+        guestName: '',
+        guestId: '',
+        checkIn: '',
+        checkOut: '',
+        rateUsd: 0,
+        nights: 1,
+        notes: ''
+      };
+      saveState();
+      renderRooms();
+      closeRoomModal();
+      showToast('Habitación marcada como Disponible');
+    }
+
+    function resetAllRooms() {
+      state.rooms = createDefaultRooms();
+      saveState();
+      renderRooms();
+      renderSummaryTab();
+      showToast('Las 16 habitaciones están Disponibles');
+    }
+
+    function saveOwnerPhone() {
+      state.ownerPhone = document.getElementById('ownerPhoneInput').value.trim();
+      saveState();
+      renderSummaryTab();
+    }
+
+    function switchTab(tab) {
+      const isRooms = tab === 'rooms';
+      document.getElementById('viewRooms').style.display = isRooms ? 'block' : 'none';
+      document.getElementById('viewConfig').style.display = isRooms ? 'none' : 'block';
+      document.getElementById('navRooms').classList.toggle('active', isRooms);
+      document.getElementById('navConfig').classList.toggle('active', !isRooms);
+      if (!isRooms) {
+        document.getElementById('ownerPhoneInput').value = state.ownerPhone || '';
+        renderSummaryTab();
+      }
+    }
+
+    function buildGeneralSummaryText() {
+      const disp = state.rooms.filter((r) => r.status === 'disponible').map((r) => r.code);
+      const res = state.rooms.filter((r) => r.status === 'reservada');
+      const occ = state.rooms.filter((r) => r.status === 'ocupada');
+
+      const lines = [
+        '*Resumen Posada Santa Bárbara*',
+        `Tasa BCV: ${formatRate(state.bcvRate)}`,
+        `Disponibles (${disp.length}): ${disp.length ? disp.join(', ') : 'Ninguna'}`,
+        `Reservadas (${res.length}): ${res.length ? res.map((r) => `Hab ${r.code} (${r.guestName || 's/n'})`).join(', ') : 'Ninguna'}`,
+        `Ocupadas (${occ.length}): ${occ.length ? occ.map((r) => `Hab ${r.code} (${r.guestName || 's/n'})`).join(', ') : 'Ninguna'}`
+      ];
+      return lines.join('
+');
+    }
+
+    function renderSummaryTab() {
+      const txt = buildGeneralSummaryText();
+      document.getElementById('summaryTextBox').textContent = txt;
+      document.getElementById('summaryWaLink').href = buildWhatsAppUrl(txt);
+    }
+
+    function prepareSummaryWa(e) {
+      const url = buildWhatsAppUrl(buildGeneralSummaryText());
+      e.currentTarget.href = url;
+      try {
+        window.top.location.href = url;
+      } catch (err) {
+        window.location.href = url;
+      }
+    }
+
+    updateHeaderDate();
+    renderBcvInfo();
+    renderRooms();
+    syncBCVRate(false);
+  </script>
+</body>
+</html>
